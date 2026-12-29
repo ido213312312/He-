@@ -1,0 +1,9 @@
+Proceed with option C as the proposed architecture, subject to Thunder’s approval.
+
+Before implementation, define a backward compatibility and regression validation plan covering every identified consumer, including API-triggered workflows, cross-repository callers, job and step names, logs, permissions, artifacts, exit codes, and execution behavior.
+
+PR 1 must be a behavior-preserving extraction with no required consumer changes and no test-specific logic. PR 2 should independently integrate Vesper’s testing framework.
+
+Include clear acceptance criteria, ownership, version alignment, and a rollback strategy. Preserve and document the security and deployment-order fixes identified in PR #440.
+
+Move PR #440 back to draft pending architectural approval. Do not implement the replacement PRs until the proposal is agreed with Thunder.
