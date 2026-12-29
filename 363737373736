@@ -1,0 +1,22 @@
+I want to reconsider the architecture based on an important practical constraint.
+
+At this stage, Vesper must be able to develop, validate, and demonstrate the testing framework independently, without requiring significant Thunder involvement, architectural approval, or invasive changes to their existing infrastructure.
+
+Reassess the available options with the following priorities:
+
+* Prefer zero changes to Thunder-owned workflows wherever feasible.
+* If changes are unavoidable, minimize their scope, complexity, and blast radius.
+* Preserve all existing consumer contracts and production behavior.
+* Keep test-specific logic within Vesper’s testing framework.
+* Maintain security isolation and deployment accuracy.
+* Minimize temporary code duplication and introduce safeguards against configuration drift.
+
+I am willing to accept a controlled, temporary architectural compromise to deliver a working end-to-end solution now.
+
+Treat the shared deployment engine (option C) as the potential long-term target. Document the technical debt and create a future improvement issue for the migration.
+
+Do not assume that option A or C is necessarily the best immediate solution. Explore alternative, less invasive implementations based on the actual codebase.
+
+Recommend the most pragmatic solution that allows Vesper to progress independently, clearly identifying any unavoidable Thunder-side changes.
+
+Present the revised proposal before implementation.
