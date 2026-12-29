@@ -1,0 +1,9 @@
+Take a step back and critically reassess the architecture introduced in PR #440.
+
+Evaluate several viable alternatives, including extending the existing deployment workflow, creating a dedicated test deployment mechanism, and extracting a shared deployment engine.
+
+Review the existing codebase, architecture, security boundaries, and LLD. Consider production impact, test reliability, maintainability, separation of concerns, code duplication, scalability, and future extensibility.
+
+Challenge existing assumptions and introduce additional alternatives if appropriate. Recommend the best solution for Vesper, both short-term and long-term, with clear reasoning and trade-offs.
+
+Do not implement any changes yet.
