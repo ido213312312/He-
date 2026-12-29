@@ -1,0 +1,14 @@
+Approve option G as a controlled interim solution to enable independent Vesper development, with option C remaining the long-term architectural target.
+
+Proceed with implementation, subject to the following requirements:
+
+* Zero modifications to Thunder-owned workflows and existing consumer contracts.
+* Extract deployment logic only from verified, approved Thunder commits.
+* Maintain strict separation between trusted deployment logic and untrusted candidate code.
+* Fail closed on unsupported workflow changes or unexpected execution semantics.
+* Validate TG_SOURCE_MAP and deployment parity before enabling Apply.
+* Preserve all security, account-ordering, reset, and cleanup requirements.
+* Keep the extraction mechanism minimal and avoid building a generic workflow interpreter.
+* Create the technical debt issue for migration to option C, including clear migration triggers and acceptance criteria.
+
+Proceed incrementally, validate each stage, and keep production unaffected.
