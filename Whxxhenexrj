@@ -1,0 +1,18 @@
+I agree that option C appears to be the preferred long-term architecture, but I want to challenge whether implementing option A first is necessary.
+
+An important consideration is that the existing Thunder workflows are shared platform interfaces that many teams, repositories, automations, and workflows already depend on.
+
+Before recommending an architecture:
+
+* Map all direct and indirect consumers, triggers, integrations, and dependencies of the affected workflows.
+* Identify their existing contracts, including inputs, outputs, secrets, permissions, and execution behavior.
+* Evaluate backward compatibility, blast radius, migration effort, and potential disruption to existing consumers.
+* Assess whether a shared deployment engine can be extracted without requiring any changes from existing consumers.
+* Compare moving directly to C against completing A and migrating later, considering both immediate risks and long-term technical debt.
+* Challenge all assumptions and consider additional architectural alternatives.
+
+Prioritize production stability, test accuracy, security, maintainability, and minimal disruption to existing integrations.
+
+Recommend the best short-term and long-term architecture based on evidence from the actual repositories and their dependencies.
+
+Prepare a concise architectural proposal for review with Thunder. Do not implement any changes yet.
