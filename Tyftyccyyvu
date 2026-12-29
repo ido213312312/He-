@@ -1,0 +1,275 @@
+Deployment Architecture Reassessment and Implementation
+
+1. Objective
+
+Reassess the deployment architecture and proceed with the most appropriate long-term solution, using Option C (Shared Deployment Engine) as the preferred architectural direction, rather than treating it as a predetermined implementation.
+
+The objective is not simply to make the current P666 Toolchain Test work. The objective is to establish a reusable, maintainable, secure, and extensible deployment foundation that supports existing production deployments and future testing capabilities across the platform.
+
+Challenge previous decisions, examine the actual codebase, and apply established engineering and platform architecture best practices.
+
+2. Architecture Principles
+
+Design the solution according to the following principles:
+
+* Separation of concerns.
+* Single source of truth for shared deployment logic.
+* Backward compatibility.
+* Explicit security and trust boundaries.
+* Minimal changes and disruption to existing consumers.
+* Clear ownership between Thunder and Vesper.
+* Extensibility without unnecessary abstraction or overengineering.
+* Independent evolution of deployment orchestration and testing orchestration.
+* Reproducible execution and version alignment.
+* Long-term maintainability over temporary workarounds.
+
+Do not introduce testing-specific branches, project-specific conditions, or environment-specific assumptions into general-purpose deployment components unless they are genuinely required.
+
+Evaluate whether the previously proposed four Composite Actions are the appropriate abstraction, or whether a different structure would provide a cleaner and more maintainable implementation.
+
+3. Think Beyond P666
+
+P666 is the first implementation target, not the architectural boundary.
+
+The testing framework must eventually accommodate:
+
+* Additional test projects.
+* Additional AWS accounts and account structures.
+* Additional regions, including Frankfurt.
+* Different infrastructure components.
+* Different testing scenarios and test types.
+* Future integration and end-to-end testing capabilities.
+
+Review all existing project assumptions, hardcoded paths, environment names, account references, region references, IAM role names, and configuration structures.
+
+Separate genuinely reusable functionality from configuration specific to individual test projects.
+
+Adding another test project or region in the future should primarily require configuration and registration, rather than modifications to shared deployment logic.
+
+Do not implement speculative future functionality unless necessary, but ensure that current architectural decisions do not unnecessarily prevent future expansion.
+
+4. Thunder-Side Implementation
+
+Treat Thunder’s existing deployment workflows as established platform interfaces with multiple production consumers.
+
+Any changes on the Thunder side must represent a general-purpose architectural improvement, not an implementation detail of Vesper’s current testing project.
+
+The Thunder-side PR must:
+
+* Preserve the existing public workflow contracts.
+* Preserve existing inputs, defaults, permissions, secrets handling, job names, step names, IDs, conditions, triggers, and execution behavior wherever applicable.
+* Preserve existing cross-repository integrations and API-triggered execution.
+* Require no modifications from existing consumers.
+* Avoid introducing project-specific testing logic into production workflows.
+* Extract reusable deployment capabilities into appropriately designed shared components.
+* Maintain existing security boundaries and trusted code execution.
+* Minimize the scope of production changes.
+
+PR Content and Naming
+
+The Thunder-side implementation, PR title, PR description, source code, comments, and general-purpose documentation must not contain references to:
+
+* P666 or other specific test projects.
+* Toolchain Test as a specific implementation.
+* Project-specific environments or regions.
+* Internal project milestones, slices, or decision numbers.
+* Vesper-specific LLD sections or requirements.
+
+Do not justify individual lines of general-purpose production code by referring to implementation-specific requirements.
+
+Instead, describe architectural intent, functional behavior, relevant constraints, and general engineering rationale.
+
+The PR should be understandable and valuable as an independent platform improvement.
+
+An appropriate PR title could be:
+
+refactor(deployment): extract reusable deployment actions
+
+Testing should be described as one general use case for the shared deployment capabilities, not as the exclusive reason for their existence.
+
+Project-specific traceability, ADR references, and LLD references should remain within Vesper’s project documentation.
+
+5. Consumer Impact and Backward Compatibility
+
+Revisit the existing consumer inventory and expand it where necessary.
+
+Review all direct and indirect dependencies, including:
+
+* Internal workflows.
+* External repositories.
+* Reusable workflow callers.
+* API-triggered execution.
+* Workflow dispatch inputs.
+* Consumers pinned to branches, tags, or commits.
+* Automation relying on job names, step names, logs, status checks, exit codes, or artifacts.
+
+Consider runtime behavior, not only YAML interface compatibility.
+
+Identify potential breaking changes and systematically eliminate them wherever possible.
+
+Do not modify existing consumers or migrate their references as part of the extraction unless absolutely necessary and explicitly justified.
+
+Where compatibility cannot be conclusively verified, document the uncertainty and establish appropriate acceptance criteria.
+
+6. Vesper-Side Implementation
+
+Review the complete testing framework architecture, not only the changes introduced in PR #440.
+
+Ensure that Vesper owns its testing orchestration, configuration, lifecycle, validation, and execution policies.
+
+The shared deployment components must provide reusable execution capabilities without becoming responsible for test-specific orchestration.
+
+Vesper should independently manage:
+
+* Candidate revision selection and validation.
+* Test project, account, and region configuration.
+* Test selection.
+* Test-specific authentication and authorization.
+* Source preparation and artifact verification.
+* Test execution.
+* Plan and Apply orchestration.
+* Upgrade and fresh-install testing.
+* Integration and end-to-end validation.
+* State management and isolation.
+* Locking, cleanup, reset, and recovery.
+* Evidence collection and PR status reporting.
+
+Review which responsibilities belong in the shared deployment layer and which belong exclusively in Vesper.
+
+Preserve all relevant security, correctness, deployment-order, cleanup, and reset fixes identified during the previous investigation.
+
+Reuse the useful work from PR #440 where appropriate, but do not preserve its architecture simply because it has already been implemented.
+
+7. Security Architecture
+
+Review the complete trust model across the shared engine, production workflows, and testing workflows.
+
+Ensure that:
+
+* Unapproved candidate code cannot obtain production credentials or privileged GitHub App credentials.
+* Trusted deployment logic and untrusted candidate code remain explicitly separated.
+* Candidate execution uses appropriately restricted IAM roles and runner environments.
+* Secrets are not inherited or exposed unnecessarily.
+* Source artifacts are validated and their provenance is clearly established.
+* Shared components do not introduce implicit privilege escalation.
+* Production and testing execution remain isolated.
+* GitHub references, tool versions, and deployment code are reproducible and aligned.
+* Security controls fail closed when assumptions or validation checks are violated.
+
+Review the actual organizational security constraints and existing governance requirements. Do not weaken established controls to simplify implementation.
+
+8. Review All Project Slices and Dependencies
+
+Review the entire testing framework project, including:
+
+* HLD and LLD.
+* ADRs and decision logs.
+* All implementation slices and their dependencies.
+* Existing PRs and branches.
+* Completed, in-progress, and planned work.
+* Governance dependencies.
+* Pilot and future rollout requirements.
+
+Identify which previous decisions remain valid, which require revision, and which are made obsolete by the new architecture.
+
+Ensure that the revised architecture is consistent across all slices.
+
+Update Vesper’s internal architecture documentation, implementation plan, decision records, and task tracking accordingly.
+
+Avoid carrying forward obsolete requirements or workarounds merely because they appear in an earlier version of the LLD.
+
+9. Implementation Planning
+
+Produce a concrete, dependency-aware implementation plan.
+
+Break the work into clear tasks with:
+
+* Scope.
+* Repository and component ownership.
+* Dependencies.
+* Deliverables.
+* Acceptance criteria.
+* Validation requirements.
+* Risks.
+* Rollback and recovery considerations.
+
+Separate Thunder-owned changes from Vesper-owned changes.
+
+Prefer independently reviewable PRs with clearly defined responsibilities:
+
+1. A general-purpose Thunder-side deployment refactoring PR.
+2. Vesper-side integration of the shared deployment capabilities.
+3. Additional testing, governance, or configuration changes only where required.
+
+Determine whether further separation is appropriate based on the actual implementation.
+
+Where possible, allow Vesper to develop and validate its integration against the proposed Thunder branch before the Thunder PR is merged.
+
+The objective is to present a complete, working proposal to Thunder rather than requiring Thunder to develop the solution on our behalf.
+
+10. Validation and Definition of Done
+
+Define and execute a comprehensive validation strategy covering:
+
+* Existing production deployment behavior.
+* All identified consumer types.
+* Cross-repository and API-triggered execution.
+* Main-versus-branch deployment plan comparisons.
+* Success and failure paths.
+* Backward compatibility.
+* Security and credential isolation.
+* Version alignment.
+* Per-account deployment ordering.
+* State isolation, locking, cleanup, and reset.
+* Controlled end-to-end testing within authorized test environments.
+* Future project and region extensibility.
+
+Where feasible, perform controlled Apply validation in a sandbox or dedicated test environment before merging changes that affect production deployment mechanisms.
+
+Clearly distinguish verified results from assumptions and outstanding validation requirements.
+
+11. Engineering Quality
+
+Implement the solution as production-quality platform engineering work.
+
+Use:
+
+* Clear, generic naming conventions.
+* Small, focused components.
+* Well-defined interfaces.
+* Appropriate error handling.
+* Meaningful logging.
+* Automated tests.
+* Minimal and relevant documentation.
+* Explicit configuration boundaries.
+* Maintainable and idiomatic GitHub Actions patterns.
+
+Avoid:
+
+* Hardcoded project-specific values in reusable components.
+* Unnecessary conditionals.
+* Duplicate deployment logic.
+* Temporary extraction or workflow interpretation mechanisms when clean reusable components are feasible.
+* Excessive abstraction.
+* Unrelated refactoring.
+* Comments that reference internal project milestones instead of explaining the code.
+
+12. Execution Instructions
+
+Start by completing the architectural reassessment and producing the revised implementation plan.
+
+Then proceed with implementation independently, in logical and reviewable increments, including the necessary Thunder-side changes on dedicated branches.
+
+Keep PR #440 in draft until the replacement architecture and implementation are validated.
+
+Prepare the replacement PRs for review, but do not merge them into protected branches, modify production environments, or activate production-affecting behavior without the required approvals.
+
+The final outcome should be:
+
+* A clean, generic shared deployment architecture.
+* A working Vesper testing framework integrated with that architecture.
+* Minimal disruption to Thunder and existing platform consumers.
+* A scalable foundation for future test projects, regions, and testing capabilities.
+* A complete implementation and evidence package that can be presented to Thunder.
+
+Treat this as a platform engineering initiative, not a one-off implementation for P666.
