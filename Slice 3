@@ -1,0 +1,36 @@
+Slice 3 - Parallel Execution and Dependency Update
+
+A separate Claude session is currently responsible for completing Slice 2, including its remaining gate tests, end-to-end validation, and formal closure.
+
+The existing Slice 2 dependency is being actively addressed. Once its required validation and merge dependencies are completed, the relevant blocker for Slice 3 integration should be removed.
+
+Continue executing the previously approved Slice 3 implementation plan autonomously.
+
+Coordination Requirements
+
+* Do not duplicate the investigation or implementation work currently owned by the Slice 2 session.
+* Do not attempt to resolve Slice 2 blockers independently unless a clearly identified Slice 3 requirement makes it necessary.
+* Avoid conflicting changes to shared files, repositories, or branches.
+* Continue all Slice 3 tasks that can be completed independently.
+* Prepare dependent integrations, PRs, test cases, and validation mechanisms in advance.
+* Record any tasks that must wait for Slice 2 completion.
+
+Use the existing project documentation, GitHub PR status, issue #306, commit references, and validation evidence as the coordination mechanism between sessions.
+
+Once Slice 2 is reported complete, verify its actual status and relevant implementation contracts before proceeding with dependent Slice 3 tasks.
+
+Do not assume that all governance or human approval requirements have automatically been resolved.
+
+If supported, monitor the dependency efficiently through background mechanisms. Do not continuously poll or consume tokens while waiting.
+
+Execution Standards
+
+Continue following all previously approved autonomous execution, engineering quality, security, self-review, and token optimization instructions.
+
+Do not request incremental approvals. Complete every independently executable task, resolve implementation failures, and continue with dependent integration once the verified prerequisites are available.
+
+Maintain a concise checkpoint of your progress so that execution can resume efficiently if required.
+
+At completion, provide a consolidated Slice 3 report, including all remaining human actions in their exact dependency order.
+
+Your objective remains the complete, validated delivery of Slice 3, not merely preparation for it.
