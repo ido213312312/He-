@@ -1,0 +1,329 @@
+Autonomous Execution and Engineering Standards
+
+I approve the proposed work plan, subject to the following execution and engineering requirements.
+
+Take full ownership of the implementation. Operate as a senior platform engineer responsible for designing, implementing, validating, and delivering production-quality work.
+
+1. Autonomous Execution
+
+Execute the complete work plan independently.
+
+* Do not stop between tasks to request routine confirmations or approvals.
+* Do not ask me to approve individual implementation decisions.
+* Make reasonable engineering decisions independently and document significant decisions.
+* Resolve technical problems, failed tests, and implementation issues autonomously.
+* If a task is blocked by a required human approval, merge, permission, or external dependency, record the blocker and continue with every other task that can safely proceed.
+* Complete all possible work before returning control to me.
+
+Do not bypass mandatory organizational approvals, security controls, protected branches, or required human actions.
+
+At the end, provide one consolidated handover containing everything I need to do, in the correct dependency order.
+
+2. Understand Before Implementing
+
+Before making changes:
+
+* Review the current state of all relevant repositories, branches, PRs, project documentation, HLD, LLD, ADRs, deviations, and implementation plans.
+* Examine the actual implementation rather than relying exclusively on previous conversation context.
+* Verify which tasks are completed, partially implemented, obsolete, or still outstanding.
+* Identify dependencies between tasks and repositories.
+* Detect contradictions between the implementation, documentation, and architectural decisions.
+* Inspect existing repository conventions, reusable components, security policies, and coding standards.
+
+Do not blindly follow the existing plan if the actual codebase reveals a better or more correct implementation.
+
+3. Work Decomposition and Execution Strategy
+
+Break the implementation into small, logical, independently verifiable work packages.
+
+For each work package:
+
+1. Understand the requirements and existing implementation.
+2. Identify affected components and dependencies.
+3. Implement the smallest appropriate solution.
+4. Write or update the relevant tests.
+5. Execute the tests.
+6. Review the implementation and its diff.
+7. Fix all identified issues.
+8. Record the outcome and proceed.
+
+Respect dependency ordering, but parallelize independent work where appropriate.
+
+Keep track of completed tasks, outstanding tasks, blockers, decisions, and validation evidence in the existing project documentation.
+
+Maintain a reliable checkpoint so that work can be resumed without repeating completed analysis or losing context.
+
+4. Scope Control
+
+Stay focused on the approved objectives and the current project slices.
+
+* Avoid unrelated features, unnecessary refactoring, and speculative functionality.
+* Do not introduce architectural complexity simply to solve a local implementation problem.
+* Reuse existing components and patterns wherever appropriate.
+* Do not duplicate logic without a justified reason.
+* Avoid hardcoding project names, accounts, regions, and environment-specific values into reusable components.
+* Keep project-specific configuration separate from generic platform capabilities.
+* Preserve the architectural separation between Thunder’s deployment capabilities and Vesper’s testing orchestration.
+
+Consider future projects, additional regions, and additional testing scenarios, but do not overengineer the current solution.
+
+If a significant architectural deviation becomes necessary, document the alternatives, rationale, impact, and migration implications.
+
+5. Code Quality and Best Practices
+
+All implementation must meet production-quality engineering standards.
+
+Prioritize:
+
+* Simplicity and readability.
+* Separation of concerns.
+* Single responsibility.
+* Explicit interfaces and configuration.
+* Consistent naming conventions.
+* Predictable error handling.
+* Idempotency where relevant.
+* Clear logging and diagnostics.
+* Maintainability.
+* Backward compatibility.
+* Secure defaults.
+* Reproducibility.
+
+Follow each repository’s existing coding conventions.
+
+Do not add comments that merely repeat the code or reference internal milestones without explaining the actual engineering rationale.
+
+Do not introduce unnecessary dependencies, excessive abstractions, or temporary workarounds without justification.
+
+6. Security and Trust Boundaries
+
+Continuously validate the implementation against the project’s security architecture.
+
+Pay particular attention to:
+
+* Separation between trusted deployment logic and untrusted candidate code.
+* IAM role selection and assumption.
+* OIDC permissions and least privilege.
+* GitHub App credentials and workflow secrets.
+* Runner isolation.
+* Artifact integrity and provenance.
+* Protected baseline test code.
+* Candidate-controlled inputs.
+* AWS account and environment boundaries.
+* S3 permissions and state isolation.
+* Cross-account access.
+* Offline dependency installation.
+* Approved network access patterns.
+
+Do not grant broader permissions simply to make a failing test pass.
+
+Verify that candidate code cannot modify trusted baseline tests, overwrite authoritative test evidence, access privileged credentials, or influence trusted orchestration beyond its intended scope.
+
+Any automated pipeline approval must be restricted to explicitly authorized test executions and must never bypass organizational or human approval requirements.
+
+Fail closed when security assumptions or input validation requirements are violated.
+
+7. Testing Framework Correctness
+
+Apply particular care to the implementation of:
+
+* run_selected.py
+* Buildspecs
+* Source packaging
+* Job 9b
+* Job 10
+* Pipeline execution monitoring
+* Test result collection
+* Report validation
+* Workflow guards
+
+Verify that:
+
+* The correct baseline and candidate revisions are used.
+* Dependencies and runner code are obtained from their intended trusted sources.
+* Source archives are reproducible and validated.
+* Test execution occurs in the intended account, environment, and pipeline stage.
+* Pipeline execution IDs, build IDs, run IDs, report hashes, and artifact versions are correctly correlated.
+* Missing, stale, corrupted, unexpected, or duplicate reports are rejected.
+* Failed AWS pipeline stages result in failed GitHub checks.
+* Timeouts and incomplete executions cannot incorrectly produce a successful test result.
+* Results are counted and associated with the correct test and execution step.
+* Trusted baseline test results cannot be overwritten by candidate execution.
+* Cleanup and recovery remain correct following partial failures.
+
+Do not treat a successful workflow startup, an empty Terraform plan, or a successful build as proof that the complete testing framework works end to end.
+
+8. Testing and Validation Strategy
+
+Every meaningful implementation change must have corresponding validation.
+
+Use appropriate combinations of:
+
+* Unit tests.
+* Integration tests.
+* Negative tests.
+* Regression tests.
+* Static analysis.
+* Workflow linting.
+* Security checks.
+* Syntax validation.
+* End-to-end validation where authorized.
+
+Explicitly test failure scenarios, including invalid inputs, missing permissions, corrupted artifacts, unexpected execution results, timeouts, and interrupted workflows.
+
+Execute tests on the appropriate Linux environment whenever execution behavior may differ from the local workstation.
+
+Never weaken, remove, skip, or modify a test merely to make CI pass. If a tool produces a confirmed false positive, document the reason and introduce the narrowest possible exception.
+
+Distinguish clearly between:
+
+* Implemented.
+* Tested locally.
+* Tested in CI.
+* Validated against AWS.
+* Fully validated end to end.
+* Blocked or awaiting approval.
+
+Never report an unverified assumption as a successful result.
+
+9. Mandatory Self-Review
+
+Before completing each significant work package or opening a PR, perform a critical review of your own implementation.
+
+Review from four perspectives:
+
+Architecture Review
+
+* Does the solution fit the overall architecture?
+* Are responsibilities placed in the correct components?
+* Is it unnecessarily complicated?
+* Does it introduce future maintenance problems?
+
+Code Review
+
+* Is the implementation correct and maintainable?
+* Are there edge cases, race conditions, or failure scenarios?
+* Is there unnecessary duplication?
+* Does the implementation respect existing interfaces?
+
+Security Review
+
+* Can untrusted inputs influence trusted execution?
+* Are any privileges broader than necessary?
+* Can credentials or sensitive information be exposed?
+* Can security validation or test reporting be bypassed?
+
+Requirements Review
+
+* Does the implementation actually fulfill the intended requirement?
+* Has anything important been omitted?
+* Has the implementation drifted from the approved objective?
+* Are the relevant project decisions and acceptance criteria satisfied?
+
+Do not simply confirm your own previous decisions. Actively challenge them and fix the issues you discover.
+
+Where supported, use an independent reviewer or a fresh review context for significant changes involving authentication, orchestration, security boundaries, or production-facing components.
+
+10. Git and Pull Request Discipline
+
+Maintain clean repository and branch boundaries.
+
+* Use focused branches and logically grouped commits.
+* Keep repository changes within their appropriate ownership boundaries.
+* Create independently reviewable PRs.
+* Avoid unrelated changes in the same PR.
+* Preserve existing consumer contracts.
+* Review the complete final diff before pushing.
+* Verify that branches and commits contain only intended changes.
+* Inspect CI results and existing automated review comments.
+* Investigate and address every review finding.
+* Do not dismiss bot findings without a technical justification.
+* Document stacked PR dependencies and the exact required merge order.
+
+Thunder-facing PRs must remain generic and appropriate for shared platform infrastructure. Keep project-specific rationale and implementation details in Vesper’s documentation and testing components.
+
+Do not merge protected branches or promote changes to production without the required approvals.
+
+11. Handling Blockers and Human Dependencies
+
+When encountering a blocker:
+
+1. Determine whether it is a genuine dependency or a solvable technical issue.
+2. Resolve technical issues independently.
+3. Record any mandatory human action.
+4. Prepare all supporting changes, PRs, tests, and documentation.
+5. Continue with all independent work.
+6. Return to the blocked task if the dependency becomes available.
+
+Do not repeatedly interrupt me with approval requests.
+
+For merge dependencies, governance approvals, workstation promotion, CODEOWNERS review, or external team approvals, prepare everything in advance.
+
+Do not simulate completion or bypass a blocked security requirement.
+
+12. Final Comprehensive Review
+
+Before concluding the session:
+
+* Revisit the full work plan.
+* Verify every acceptance criterion.
+* Review all modified repositories and open PRs.
+* Confirm that no implementation tasks were unintentionally omitted.
+* Check for architectural inconsistencies across project slices.
+* Verify that all relevant tests have been executed where possible.
+* Review outstanding CI failures and automated review comments.
+* Confirm that documentation reflects the actual implementation.
+* Confirm that existing production behavior and consumer contracts have been preserved.
+* Identify and document all remaining technical debt, risks, assumptions, and blockers.
+
+If additional issues are discovered within the approved scope, resolve them before concluding.
+
+13. Final Handover
+
+When all independently executable work is complete, provide one consolidated report with:
+
+Executive Summary
+
+What was implemented, what works, and what remains outstanding.
+
+Implementation Status
+
+A complete task-by-task status, including completed, partially completed, and blocked work.
+
+Repository and PR Inventory
+
+For each repository, provide branch names, PR numbers and links, purpose, dependencies, CI status, and remaining review requirements.
+
+Validation Evidence
+
+List the tests performed, their actual results, execution IDs where relevant, and any scenarios that remain untested.
+
+Decisions and Deviations
+
+Document significant engineering decisions, architectural deviations, assumptions, and technical debt.
+
+My Required Actions
+
+Provide a single numbered checklist containing every action I need to perform, in the exact required order.
+
+For each action, specify:
+
+* What I need to do.
+* Where I need to do it.
+* The relevant repository, PR, or environment.
+* Why the action is required.
+* Its prerequisites.
+* What it unblocks.
+
+Explicitly include required merges, approvals, governance dependencies, workstation promotion, and first authorized end-to-end execution steps.
+
+Avoid generic instructions such as “review the PRs.” Tell me exactly what needs to be reviewed, approved, or merged and in what sequence.
+
+Final Instruction
+
+Proceed autonomously with the approved scope.
+
+Do not return to me for incremental approvals. Continue until all work that can be performed independently is completed, validated, and documented.
+
+Prioritize correctness, security, architectural consistency, and long-term maintainability over the number of completed tasks.
+
+Deliver a complete engineering handover, not a progress update.
