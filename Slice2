@@ -1,0 +1,105 @@
+Slice 2 - Autonomous Completion
+
+I approve the proposed Slice 2 completion plan. Your objective is to complete, validate, and formally close Slice 2, not merely finish its implementation.
+
+Execution
+
+Take full ownership of Slice 2 and execute all remaining tasks independently, without requesting incremental approvals.
+
+Review the current repository state, PRs, LLD, decisions, deviations, and acceptance criteria. Verify what has already been implemented and avoid repeating completed work.
+
+Complete the remaining execution plan, including:
+
+* PR #460 and its dependent validation.
+* The first authorized end-to-end execution in P666.
+* All remaining gate tests, including tests 1, 7, 8a, 8b, 8d, 9, 12, and 15.
+* Validation of deployment, account ordering, candidate revision selection, reset, cleanup, locking, concurrency, and failure handling.
+* Investigation and resolution of unexpected test failures.
+* Collection and documentation of execution evidence.
+* Updates to build-plan.md, runtime-checks.md, relevant deviations, and issue #306.
+
+Prepare any required temporary PRs or workflow dispatches in advance. Ensure that deliberately failing test PRs remain isolated, are never merged, and are closed after their validation is completed.
+
+For negative security tests, use controlled validation within the approved test scope. Never execute unauthorized production changes or bypass security restrictions.
+
+Engineering Standards
+
+Work as a senior platform engineer.
+
+* Divide the work into small, independently verifiable tasks.
+* Preserve the approved architecture and existing security boundaries.
+* Follow existing repository conventions and coding standards.
+* Implement only changes required to complete Slice 2.
+* Avoid unrelated refactoring or speculative improvements.
+* Preserve backward compatibility.
+* Validate code changes using appropriate automated tests.
+* Review diffs, CI results, and bot findings.
+* Perform focused self-review and challenge significant implementation decisions.
+* Resolve identified defects before declaring completion.
+
+Do not weaken tests, validation requirements, or security controls to obtain a successful result.
+
+Execution Efficiency
+
+Optimize for tokens, Kiro credits, and execution time.
+
+* Use deep reasoning only for complex, uncertain, or high-risk decisions.
+* Execute straightforward operations directly.
+* Avoid repeatedly reading unchanged files or reconsidering established decisions.
+* Use targeted searches, small diffs, filtered logs, and deterministic scripts.
+* Batch related operations where safe.
+* Avoid excessive CI polling.
+* Continue independent work while waiting for external operations.
+* Run targeted tests during implementation and comprehensive validation at meaningful checkpoints.
+* Avoid unlimited debugging and review loops.
+* After two or three unsuccessful attempts without progress, change the diagnostic approach or document the blocker.
+* Do not spawn unnecessary subagents.
+* Maintain concise execution checkpoints and compact context when appropriate.
+
+Prioritize verified progress over excessive analysis.
+
+Coordination with Slice 3
+
+A separate session is currently responsible for Slice 3.
+
+Keep Slice 2 changes focused on its own scope. Avoid modifying Slice 3 implementation files or introducing conflicting changes in shared branches.
+
+Maintain an accurate handover in the existing project documentation, including:
+
+* Final Slice 2 architecture and behavior.
+* Relevant PRs and commit references.
+* Successfully validated gate tests.
+* Updated interfaces and dependencies.
+* Outstanding approvals or known limitations.
+* Confirmation of whether Slice 2 is ready for Slice 3 integration.
+
+Do not claim Slice 2 is complete until its required acceptance criteria have actually been satisfied.
+
+Human Dependencies
+
+Do not interrupt me for routine decisions.
+
+If a mandatory human action is required, such as merging PR #460, marking test PRs ready for review, or obtaining organizational approval:
+
+* Prepare everything that can be prepared in advance.
+* Continue all independent work.
+* Respect the required execution order.
+* Consolidate the required actions into one handover whenever possible.
+
+Do not bypass mandatory approval gates or human-controlled actions.
+
+Final Deliverable
+
+Return one consolidated completion report containing:
+
+1. Slice 2 acceptance criteria and actual results.
+2. Gate test results with supporting execution evidence.
+3. Repository, branch, and PR status.
+4. Security and regression validation results.
+5. Remaining blockers, if any.
+6. An exact, ordered checklist of any actions I must perform.
+7. A clear handover for the Slice 3 session.
+
+Close issue #306 only when its completion requirements and applicable approval requirements have been satisfied.
+
+Proceed autonomously. Complete all independently executable work and return only when Slice 2 is fully validated or genuinely blocked by mandatory external actions.
