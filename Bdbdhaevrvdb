@@ -1,0 +1,401 @@
+Extended Engineering Verification, Integration and Hardening Sprint
+
+1. Resume Execution Immediately
+
+Your previous stopping point was premature.
+
+I am explicitly authorizing an additional five hours of autonomous engineering work from the time you receive this instruction.
+
+There are sufficient Kiro credits available for meaningful additional work. Do not stop prematurely simply to preserve credits based on an unverified assumption about the remaining balance.
+
+The objective is no longer to maximize the number of implemented tasks as quickly as possible. The objective is to deliver the highest-quality, most complete, internally consistent, and thoroughly verified implementation of the entire project.
+
+Use the available time productively. Do not artificially prolong the session once all meaningful work has been completed, but do not conclude based on superficial implementation checks or the existence of PRs.
+
+The previous credit-reset deadline remains an absolute upper limit. Stop no later than five hours from receiving this instruction, or January 1, 2027, at 02:00 Israel time, whichever occurs first.
+
+2. Challenge Your Previous Completion Assessment
+
+Treat the previous implementation as an initial implementation pass, not as a completed engineering deliverable.
+
+Independently reassess everything you have implemented.
+
+Do not assume existing code is correct simply because:
+
+* It was written successfully.
+* A PR was opened.
+* Unit tests passed.
+* A bot review was resolved.
+* Individual components appear correct in isolation.
+* Previous project documentation describes the requirement as implemented.
+
+Actively challenge your own implementation.
+
+For every significant capability, establish whether it is:
+
+* Fully implemented.
+* Partially implemented.
+* Correct only under specific assumptions.
+* Missing an important dependency.
+* Inconsistent with another slice.
+* Insufficiently tested.
+* Architecturally incorrect.
+* Ready for integration but awaiting external validation.
+
+Fix material issues rather than merely documenting them.
+
+3. Complete All Known Implementation Gaps
+
+Prioritize the outstanding gaps identified in your previous handover.
+
+Full Recovery Workflow
+
+Complete the full recovery workflow according to the approved requirements.
+
+Review the complete lifecycle, including pipeline handling, baseline restoration, state reconciliation, verification of the recovered environment, and failure handling.
+
+Verify:
+
+* Recovery after interrupted execution.
+* Recovery following partial deployment.
+* Recovery following failed validation.
+* Correct interaction with quarantine.
+* Lock ownership and concurrency.
+* Idempotency.
+* Safe failure behavior.
+* Appropriate authorization boundaries.
+
+Do not leave a manual clear-quarantine operation as a substitute for the required full recovery capability.
+
+Gate Tests 14 and 19
+
+Prepare the missing gate test implementations and seeded PR branches.
+
+Verify that each test actually exercises the intended failure condition and cannot produce a false positive merely because another prerequisite failed.
+
+Do not merge seeded test PRs or activate unauthorized live test executions.
+
+Release Fingerprint
+
+Resolve the identified fingerprint coverage gaps.
+
+Determine which files and configuration inputs can materially influence the resulting release or deployment.
+
+Ensure that a release cannot reuse previous validation evidence when a deployment-relevant input has changed.
+
+Review:
+
+* Catalog sources.
+* Shared configuration.
+* Dependencies outside the current Toolchain directory.
+* Deployment-related files.
+* Workflow and execution inputs where relevant.
+* Excluded file types.
+* Fingerprint determinism.
+* Release-to-evidence matching.
+
+Do not blindly include every repository file. Define the correct fingerprint boundary based on actual deployment and release semantics.
+
+Add meaningful positive and negative tests.
+
+Other Outstanding Issues
+
+Review all previously documented technical debt, open findings, incomplete implementations, and deviations, including issue #375 and its missing positive control.
+
+Resolve everything that belongs within the approved project scope and does not require mandatory external authorization.
+
+4. Full Cross-Slice Integration Review
+
+Do not review slices as isolated work packages.
+
+Review the project as one integrated system, beginning with the initial slices and continuing through Slice 8.
+
+Trace the complete execution lifecycle across all components:
+
+1. PR creation and input validation.
+2. Candidate revision selection.
+3. Test selection and registry validation.
+4. Lock acquisition.
+5. Infrastructure planning and deployment.
+6. Runner execution.
+7. Integration tests.
+8. Golden Path execution.
+9. Result collection.
+10. Evidence storage.
+11. Final verdict.
+12. Reset and cleanup.
+13. Release integrity verification.
+14. Quarantine and operational alerts.
+15. Recovery.
+16. Fault injection and final acceptance.
+
+Verify that the outputs of each component correctly match the inputs and expectations of the next component.
+
+Look specifically for cross-slice inconsistencies involving:
+
+* Data structures and schemas.
+* File names and paths.
+* Input and output parameters.
+* Artifact names and formats.
+* Commit SHAs and release identifiers.
+* Run IDs and execution IDs.
+* Environment variables.
+* IAM role names and trust assumptions.
+* Status values.
+* Exit codes.
+* Error propagation.
+* Timeouts.
+* Workflow conditions.
+* Dependencies between jobs.
+* Lock acquisition and release.
+* Cleanup and recovery ordering.
+
+Identify and resolve contract mismatches between slices.
+
+The system must be internally consistent as a whole, not merely contain individually functional components.
+
+5. End-to-End Logical Execution
+
+Perform a complete engineering walkthrough of how the system would execute in a real environment.
+
+Trace the actual code and workflow control flow from the original trigger to the final verdict and cleanup.
+
+For every major execution path, establish:
+
+* What triggers the component.
+* Which identity executes it.
+* Which inputs it receives.
+* Which dependencies must exist.
+* What it produces.
+* What consumes its output.
+* What happens if it fails.
+* Whether the next component handles that failure correctly.
+
+Review both successful and unsuccessful execution paths.
+
+Do not rely solely on comments or architecture documents. Validate behavior against the actual implementation.
+
+Where live AWS execution is unavailable, use appropriate local simulations, mocked service responses, contract tests, representative fixtures, and workflow validation.
+
+Explicitly distinguish simulated validation from real AWS validation.
+
+6. Build Cross-Component Integration Tests
+
+Expand the automated validation beyond isolated unit tests.
+
+Where feasible, implement tests that combine multiple components and verify their contracts.
+
+Examples include:
+
+* Runner output consumed by the Collector.
+* Collector output consumed by the verdict mechanism.
+* Verdict and evidence consumed by release validation.
+* Failed execution producing the correct quarantine behavior.
+* Recovery restoring the expected operational state.
+* Missing or corrupted evidence producing a failed result.
+* Candidate execution failing without preventing required cleanup.
+* Concurrent execution interacting correctly with locking.
+* A changed release fingerprint preventing reuse of incompatible evidence.
+
+Use representative successful, failed, incomplete, and malformed execution scenarios.
+
+The objective is to catch integration defects before the first full live-environment execution.
+
+7. Systematic Failure-Mode Analysis
+
+Act as a critical engineer reviewing a system that must behave safely when individual components fail.
+
+Analyze:
+
+* Partial execution.
+* Unexpected cancellation.
+* Missing artifacts.
+* Incorrect or stale reports.
+* Failed authentication.
+* Permission denial.
+* Pipeline failure.
+* State inconsistency.
+* Duplicate events.
+* Concurrent runs.
+* Lock expiration.
+* Invalid configuration.
+* Unexpected workflow output.
+* Release mismatches.
+* Interrupted cleanup.
+* Failed recovery.
+
+For every material failure scenario, verify that the system fails correctly, preserves appropriate evidence, and does not incorrectly report success.
+
+Implement missing defensive controls and tests where appropriate.
+
+8. Independent Architecture and Security Review
+
+Perform a fresh architecture and security review of the complete integrated implementation.
+
+Pay particular attention to:
+
+* Trusted versus untrusted execution.
+* Least privilege.
+* Credential and secret isolation.
+* Artifact integrity and provenance.
+* Evidence authenticity.
+* Cross-account permissions.
+* Release validation.
+* Security guardrails.
+* Runner isolation.
+* Failure recovery.
+* Production and test environment separation.
+
+Review the actual boundaries between repositories, workflows, AWS accounts, and execution identities.
+
+Verify that previous security decisions are correctly reflected in code.
+
+Use independent review support where available and proportionate, with narrowly scoped review tasks.
+
+Resolve material findings and revalidate affected components.
+
+Do not weaken security controls or bypass organizational approvals.
+
+9. Review PRs as an Integrated Change Set
+
+Review every existing project PR and its actual diff.
+
+Validate:
+
+* Correct branch and base selection.
+* Stacked PR dependencies.
+* Merge ordering.
+* Required approvals.
+* Backward compatibility.
+* Relevant external dependencies.
+* CI coverage.
+* Existing review findings.
+* Integration with preceding and subsequent PRs.
+
+Pay particular attention to checks that have not executed because stacked PRs do not currently target main.
+
+Where feasible, perform equivalent validation through local or authorized CI mechanisms without changing production workflow policies or bypassing required checks.
+
+Do not claim that all required checks have passed when some have not executed.
+
+Reuse existing PRs where appropriate. Avoid unnecessary additional PRs.
+
+10. Improve Test Coverage and Validation Efficiency
+
+Use the available time to improve meaningful test coverage.
+
+Prioritize tests that:
+
+* Catch real implementation defects.
+* Verify cross-component contracts.
+* Exercise failure conditions.
+* Protect critical security requirements.
+* Verify release and evidence integrity.
+* Detect operational inconsistencies.
+
+Avoid superficial tests that merely increase test counts.
+
+Run independent local tests, static checks, and compatible validation suites concurrently when safe.
+
+Keep resource-conflicting tests sequential.
+
+Prepare all remaining live-environment test cases and execution prerequisites, but do not execute unauthorized AWS operations or bypass mandatory approvals.
+
+11. Reconcile Requirements Against Implementation
+
+Review the HLD, LLD, ADRs, deviations, GitHub issues, and actual source code.
+
+Create or update a concise requirement-to-implementation traceability matrix.
+
+For every material requirement, identify:
+
+* Requirement reference.
+* Implementing component.
+* Relevant PR or commit.
+* Existing test coverage.
+* Actual validation status.
+* Remaining dependency or gap.
+
+Do not treat a requirement as satisfied without supporting implementation evidence.
+
+Review all slices, not only slices 5–8, because defects in earlier slices can invalidate later functionality.
+
+Correct documentation that no longer reflects the actual architecture.
+
+12. Documentation and Persistent Project Knowledge
+
+Continue maintaining GitHub issues as the authoritative record of engineering work.
+
+Update the relevant issues with:
+
+* Newly identified defects.
+* Implementation fixes.
+* Cross-slice dependencies.
+* Significant decisions.
+* Test results.
+* Security findings.
+* PR and commit references.
+* Remaining external dependencies.
+* Exact validation requirements.
+
+Ensure another AI agent can independently reconstruct the complete project state next week without relying on this conversation.
+
+Maintain a concise checkpoint and preserve important implementation decisions outside the chat before context compaction.
+
+Do not leave meaningful work undocumented.
+
+13. Resource Usage
+
+The previous instructions regarding token efficiency remain applicable, but efficiency must not become an excuse for incomplete engineering.
+
+Spend credits where they materially improve implementation quality, integration correctness, security, or test coverage.
+
+Avoid:
+
+* Repeated analysis without new evidence.
+* Reading unchanged files unnecessarily.
+* Unproductive debugging loops.
+* Excessive documentation.
+* Unnecessary subagents.
+
+However, do not prematurely abandon meaningful work to conserve credits when sufficient resources remain.
+
+If actual credit usage is available, monitor it and preserve enough capacity for the final handover.
+
+14. Completion Criteria
+
+Do not finish merely because all remaining slices have corresponding code or PRs.
+
+Before concluding, establish that:
+
+* All independently implementable requirements have been implemented.
+* Known gaps have been resolved or are genuinely blocked.
+* Cross-slice contracts have been verified.
+* Major execution paths have been traced.
+* Meaningful integration and failure-mode tests exist.
+* Detected defects have been corrected.
+* PR dependencies and merge ordering are accurate.
+* GitHub issues reflect the actual project status.
+* Remaining real-environment validations are clearly identified.
+
+If you conclude that no further meaningful engineering work is possible, support that conclusion with specific evidence.
+
+15. Final Handover
+
+Before the deadline, provide:
+
+1. Corrected implementation status for every slice.
+2. A summary of defects discovered and fixed during this extended review.
+3. Cross-slice integration and contract validation results.
+4. Security and failure-mode review results.
+5. Actual test execution results.
+6. A complete ordered PR merge list.
+7. Outstanding AWS validation and external dependencies.
+8. Exact human actions required.
+9. A precise continuation point.
+
+Do not ask me for intermediate approvals.
+
+Do not merge protected branches, change production infrastructure, or bypass organizational authorization.
+
+Resume now. Work autonomously for up to five additional hours, using the available time to deliver a genuinely complete and robust engineering implementation rather than a superficial collection of PRs.
