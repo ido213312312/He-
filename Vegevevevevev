@@ -1,0 +1,476 @@
+Autonomous Implementation Sprint | Slice 5 to Project Completion
+
+1. Mission
+
+Starting now, independently implement all remaining project slices, beginning with Slice 5 and continuing through the final slice defined in the current project implementation plan.
+
+Your objective is to maximize completed, reviewable implementation progress within the available time and credit budget.
+
+Do not stop between slices to request approval. Once a slice is implemented to an appropriate standard, immediately continue to the next one.
+
+2. Mandatory Hard Deadline
+
+The absolute execution deadline is:
+
+January 1, 2027, at 02:00 Israel time (Asia/Jerusalem, UTC+02:00), equivalent to 00:00 UTC.
+
+This is a strict deadline. Do not continue beyond it under any circumstances, including incomplete implementation, pending reviews, running tests, or unresolved technical issues.
+
+If the actual Kiro monthly credit reset occurs earlier, stop before that reset.
+
+* Check the actual time periodically using a reliable system clock.
+* Begin final checkpoint preparation by 01:45 Israel time at the latest.
+* Finish the handover before 02:00.
+* Do not start new tasks or long-running operations close to the deadline.
+* Safely stop agent-owned background tasks and subagents.
+* Do not schedule retries, background continuations, or automatic session resumption after the deadline.
+* Preserve all progress and record incomplete work.
+
+The intention is to avoid consuming credits from the next monthly allocation.
+
+3. Initial Assessment
+
+Before implementing, perform one focused assessment of the current project state.
+
+Review:
+
+* The HLD, LLD, ADRs, deviations, and implementation plan.
+* All remaining slices and their acceptance criteria.
+* Existing GitHub issues, PRs, branches, and implementation status.
+* Relevant repository conventions and reusable components.
+* Dependencies between completed, in-progress, and future slices.
+* Outstanding governance and organizational approvals.
+
+Validate existing GitHub issues against the actual implementation.
+
+Identify outdated, duplicated, missing, or incorrectly scoped tasks, and update the existing tracking accordingly.
+
+Do not repeat the entire project analysis if reliable and current documentation already exists.
+
+4. Slice-by-Slice Execution
+
+Execute the remaining slices in dependency-aware order, starting with Slice 5.
+
+For each slice:
+
+1. Verify its requirements and prerequisites.
+2. Identify relevant existing code and reusable capabilities.
+3. Break the work into focused implementation tasks.
+4. Implement the required functionality.
+5. Write or update the relevant automated tests.
+6. Perform lightweight validation and focused self-review.
+7. Resolve material implementation defects.
+8. Update the project status and PR dependencies.
+9. Immediately continue to the next slice.
+
+Do not wait for a merge or external approval when subsequent implementation can safely proceed against a dedicated branch or a stacked PR.
+
+A slice can be implementation-complete without being fully validated in a live environment. Clearly distinguish these states.
+
+5. Dependency Management
+
+Treat the remaining slices as a connected engineering program rather than independent tasks.
+
+Create and maintain a concise dependency map identifying:
+
+* Which slices depend on earlier slices.
+* Which components depend on unmerged PRs.
+* Which changes can be developed independently.
+* Which validations require previously merged changes.
+* Which PRs must be merged in a specific order.
+* Which tasks are blocked by governance, permissions, infrastructure, or external teams.
+
+Where appropriate, use stacked branches and PRs to continue implementation against work that has not yet been merged.
+
+Ensure each dependent PR has the correct base branch and clearly documents its prerequisites.
+
+Never assume an upstream dependency has been merged or validated without checking its actual status.
+
+If a dependency cannot be resolved today, prepare everything possible and document exactly what must happen before integration or merge.
+
+6. Minimal PR Strategy
+
+Minimize the total number of PRs without compromising reviewability, ownership boundaries, security, or rollback capabilities.
+
+* Group closely related changes within the same repository when appropriate.
+* Avoid opening a separate PR for every small task.
+* Do not create unnecessary intermediate PRs.
+* Keep unrelated changes separate.
+* Respect repository ownership and independent approval requirements.
+* Prefer coherent, independently reviewable changes.
+* Use stacked PRs where dependencies genuinely require them.
+* Avoid modifying existing consumers unnecessarily.
+
+Each PR must include a concise description of its purpose, scope, dependencies, validation status, and relevant limitations.
+
+Thunder-facing PRs must remain generic platform improvements, without unnecessary references to specific test projects, environments, slices, or internal LLD decisions.
+
+Do not merge protected branches yourself.
+
+7. Implementation-First Validation Strategy
+
+The priority of this sprint is to complete the remaining code implementation, not to spend the entire available execution window waiting for comprehensive integration tests.
+
+Implement all required tests alongside the production code.
+
+During the sprint:
+
+* Run fast unit tests, syntax checks, linting, and targeted validation where practical.
+* Run independent checks concurrently when this is safe.
+* Batch compatible tests instead of repeatedly executing the same suites.
+* Avoid waiting for lengthy CI operations when other implementation work can proceed.
+* Do not rerun unchanged successful tests unnecessarily.
+* Do not block implementation solely because a comprehensive end-to-end test must be performed later.
+
+Defer lengthy live-environment integration tests, full gate validation, and end-to-end executions to the subsequent validation phase when appropriate.
+
+Prepare an efficient test execution plan that identifies which tests can run concurrently and which must run sequentially because of shared resources, state, locks, or dependencies.
+
+Do not initiate potentially conflicting AWS operations in parallel.
+
+Unexecuted or partially executed tests must be explicitly documented. Never claim that an implementation is fully validated when it has not been.
+
+Do not mark an issue as fully complete if its definition of done requires validation that has been deferred.
+
+8. Engineering Quality
+
+Operate as a senior platform engineer.
+
+Follow established engineering best practices and existing repository conventions.
+
+Prioritize:
+
+* Simplicity and maintainability.
+* Separation of concerns.
+* Reusable components.
+* Clear configuration boundaries.
+* Backward compatibility.
+* Appropriate error handling.
+* Idempotency and reproducibility where applicable.
+* Least-privilege access.
+* Explicit trust boundaries.
+* Meaningful logging and diagnostics.
+
+Avoid:
+
+* Unnecessary abstraction.
+* Speculative future functionality.
+* Duplicate code.
+* Unrelated refactoring.
+* Project-specific hardcoding inside generic platform components.
+* Excessive comments and documentation.
+* Temporary workarounds that introduce unjustified technical debt.
+
+Consider future test projects, regions, accounts, and additional testing capabilities without overengineering the current implementation.
+
+9. Security and Architectural Consistency
+
+Preserve all established architectural decisions and organizational security controls.
+
+Pay particular attention to:
+
+* Trusted and untrusted execution boundaries.
+* IAM, OIDC, and credential isolation.
+* Artifact integrity.
+* Candidate revision validation.
+* Runner isolation.
+* Cross-account access.
+* Test evidence integrity.
+* State management.
+* Locking, cleanup, and failure recovery.
+
+Never broaden permissions, bypass approvals, disable required security checks, or weaken tests simply to unblock implementation.
+
+Keep generic deployment capabilities separate from testing-specific orchestration.
+
+If implementation reveals an issue requiring a material architectural deviation, document the decision and its impact rather than silently changing the architecture.
+
+10. Proportional Self-Review
+
+Perform one focused self-review after each meaningful implementation package.
+
+Verify:
+
+* Functional correctness.
+* Compliance with the relevant requirements.
+* Security implications.
+* Dependency compatibility.
+* Potential regressions.
+* Code quality and maintainability.
+
+Perform deeper reviews only for significant architectural changes, critical security boundaries, complex failures, or genuinely uncertain behavior.
+
+Avoid repeated reviews of unchanged code.
+
+Investigate automated PR review findings, resolve valid issues, and document the rationale for confirmed false positives.
+
+Do not enter endless review or debugging cycles.
+
+11. Token, Credit, and Time Efficiency
+
+Treat Kiro credits, context size, and execution time as limited resources.
+
+* Use deep reasoning only when it materially improves the outcome.
+* Execute straightforward implementation tasks directly.
+* Avoid repeatedly reading unchanged documentation and source files.
+* Use targeted searches, focused diffs, and filtered logs.
+* Prefer deterministic scripts and automated tools over manual AI analysis.
+* Batch related operations where practical.
+* Avoid excessive CI polling.
+* Continue independent work while external operations are pending.
+* Do not spawn unnecessary subagents.
+* Avoid producing lengthy intermediate explanations.
+* Maintain concise checkpoints.
+* Use context compaction when appropriate.
+* Avoid reconsidering established decisions without new evidence.
+
+If two or three diagnostic attempts fail without meaningful progress, change the approach or document the blocker and move forward.
+
+Prioritize critical-path implementation tasks over optional improvements.
+
+The goal is maximum verified engineering progress per unit of time and credit consumption, not maximum analysis.
+
+12. Autonomous Work and Blockers
+
+Do not request routine approvals or repeatedly interrupt me.
+
+When encountering a blocker:
+
+1. Determine whether it can be resolved independently.
+2. Resolve it if doing so is within the approved scope.
+3. If it requires a human action or external approval, document it.
+4. Prepare all dependent implementation that can safely proceed.
+5. Continue with the next available task.
+
+Do not allow one blocked slice to unnecessarily prevent progress on other slices.
+
+Do not bypass mandatory approvals, governance controls, protected branches, or production restrictions.
+
+13. Continuous Project Tracking
+
+Update the existing project documentation and GitHub issue tracking throughout execution.
+
+For each slice and task, maintain accurate status using clear distinctions:
+
+* Not started.
+* In progress.
+* Implementation complete.
+* Awaiting validation.
+* Awaiting dependency.
+* Blocked.
+* Fully complete.
+
+Record relevant PR numbers, dependencies, significant decisions, changes, and outstanding validation requirements.
+
+Avoid creating unnecessary new tracking documents when the existing project structure is sufficient.
+
+14. Final Handover
+
+Before the hard deadline, produce one concise and actionable handover.
+
+The primary deliverable is an ordered list of PRs that I need to review and merge.
+
+For each PR, include:
+
+* Repository and PR link.
+* Associated slices.
+* Brief description.
+* Current implementation and CI status.
+* Required upstream dependencies.
+* Exact merge order.
+* Required approvals.
+* Outstanding tests or validation.
+* Whether it is safe to merge, and under which conditions.
+
+Additionally, provide:
+
+1. A compact status table for all slices from Slice 5 through the final slice.
+2. A grouped validation plan identifying tests that can execute concurrently and tests that require sequential execution.
+3. A list of unfinished tasks and their exact blockers.
+4. A clear continuation point for the next session.
+
+Keep the final report focused on actions, dependencies, and actual status. Do not produce unnecessary architectural essays or repeat information already recorded in the project documentation.
+
+Final Instruction
+
+Start now.
+
+Work through all remaining slices autonomously and continuously.
+
+Implement as much as possible, minimize unnecessary PRs, preserve dependency ordering, and prepare everything for the subsequent validation and merge phase.
+
+Do not pause for incremental approvals.
+
+Stop all work before January 1, 2027, at 02:00 Israel time, or before an earlier verified Kiro credit reset, regardless of progress.
+
+Do not resume automatically after the deadline.
+Resource Budget, Engineering Traceability and Knowledge Preservation
+
+These instructions extend the previously approved autonomous implementation sprint.
+
+1. Credit Budget and Resource Awareness
+
+The currently estimated remaining Kiro credit allocation is approximately 1,000–1,200 credits.
+
+Treat this as a finite engineering budget. Maximize meaningful implementation progress across the remaining project slices without unnecessary credit consumption.
+
+* Verify the actual available balance where supported.
+* Prioritize implementation of critical-path functionality.
+* Avoid spending excessive resources on planning, speculative analysis, repeated reviews, and optional improvements.
+* Reuse established project knowledge and architectural decisions.
+* Prefer execution over discussion whenever the implementation direction is clear.
+* Monitor credit consumption at meaningful checkpoints, if usage information is available.
+* Preserve a small credit reserve for final validation, documentation, and handover.
+* Do not purchase additional credits or consume the next monthly credit allocation.
+
+If approaching the available budget, prioritize completing coherent implementation units rather than starting additional incomplete work.
+
+Stop at the earliest of the following:
+
+* The available credit budget is nearly exhausted.
+* The project implementation is complete.
+* The mandatory deadline of January 1, 2027, at 02:00 Israel time.
+* An earlier verified monthly credit reset.
+
+Do not invent credit usage or claim to enforce a billing limit if actual consumption information is unavailable.
+
+2. Mandatory Continuous Documentation
+
+Documentation is part of the implementation, not an optional activity performed at the end.
+
+Every meaningful engineering action, implementation decision, discovered dependency, architectural change, resolved problem, and outstanding blocker must be recorded in its relevant project tracking location.
+
+Use the existing GitHub issues as the primary source of truth for work tracking and historical traceability.
+
+Do not rely exclusively on conversation history, temporary agent memory, or local scratch files.
+
+For every implemented work item, update its corresponding GitHub issue with:
+
+* Implementation summary.
+* Relevant slice and requirement.
+* Components and repositories affected.
+* PR and commit references.
+* Important implementation decisions and their rationale.
+* Dependencies and prerequisites.
+* Validation performed and actual results.
+* Outstanding validation requirements.
+* Known limitations and risks.
+* Current implementation status.
+* Remaining human actions.
+
+Update issues incrementally after meaningful implementation milestones.
+
+Do not wait until the end of the session to reconstruct the entire work history.
+
+3. GitHub Issue Hygiene
+
+Review existing issues before creating new ones.
+
+* Ensure issues accurately reflect the actual implementation state.
+* Correct outdated descriptions and acceptance criteria where appropriate.
+* Link implementation PRs to their corresponding issues.
+* Record dependencies between issues and PRs.
+* Identify obsolete or duplicate tasks.
+* Update project tracking fields and statuses where authorized.
+* Create additional issues only when genuinely necessary.
+* Record technical debt separately from the current implementation scope.
+
+Do not close issues prematurely.
+
+Distinguish between implementation completion and full completion of acceptance criteria.
+
+4. Engineering Decision Traceability
+
+Preserve the reasoning behind significant decisions so that a future engineer or AI agent can understand why the current implementation exists.
+
+For each significant decision, record:
+
+* The problem being addressed.
+* The selected approach.
+* The relevant alternatives considered.
+* The reason for the selection.
+* Important trade-offs.
+* Architectural or security implications.
+* Related issue, PR, or decision record.
+
+Use existing ADR and deviation mechanisms when appropriate.
+
+Do not document trivial decisions or generate unnecessarily verbose architecture documents.
+
+5. Persistent Execution History
+
+Maintain a concise chronological engineering record throughout the sprint.
+
+Each entry should contain:
+
+* Timestamp.
+* Slice and task identifier.
+* Action completed.
+* Result.
+* Relevant GitHub issue or PR.
+* Current dependencies or blockers.
+* Next action.
+
+Use the existing project documentation and tracking structure rather than creating multiple competing sources of truth.
+
+Keep records evidence-based, searchable, and concise.
+
+Do not include secrets, credentials, sensitive runtime data, or unnecessary raw logs.
+
+6. Agent Continuity and Knowledge Preservation
+
+Assume that another AI agent will continue this project next week without access to the current conversation context.
+
+The recorded information must allow that agent to independently understand:
+
+* What has already been implemented.
+* Which requirements have been satisfied.
+* Why important architectural decisions were made.
+* Which PRs exist and how they relate.
+* Which changes depend on other changes.
+* Which tests have passed, failed, or remain unexecuted.
+* Which issues remain outstanding.
+* What should happen next.
+* What must not be changed or repeated.
+
+Use stable references to issues, PRs, commits, files, and execution evidence.
+
+Maintain a concise session ledger or equivalent persistent checkpoint when supported.
+
+Before any context compaction, ensure that important implementation state and decisions are already preserved outside the conversation.
+
+7. Documentation Efficiency
+
+Documentation must increase future engineering efficiency, not consume an unreasonable portion of today’s credit budget.
+
+* Prefer structured issue updates over long narratives.
+* Link existing evidence rather than duplicating it.
+* Update the authoritative document instead of generating additional copies.
+* Avoid repeatedly summarizing unchanged information.
+* Record meaningful outcomes rather than every individual command.
+* Batch related tracking updates where appropriate.
+
+Every significant implementation must be traceable, but documentation must remain proportionate.
+
+8. Final Reconciliation
+
+Before stopping, reconcile the actual implementation against:
+
+* All remaining slices.
+* GitHub issues.
+* Open PRs.
+* Repository branches.
+* Existing project documentation.
+* Acceptance criteria.
+* Validation evidence.
+* Dependency status.
+
+Ensure that no meaningful change remains undocumented.
+
+The final handover must contain the ordered PR merge list, outstanding validation requirements, blockers, and a precise continuation point.
+
+All long-term engineering knowledge should already exist in the relevant GitHub issues and project documentation by that point.
+
+Do not leave critical knowledge exclusively inside this chat.
+
+Proceed autonomously, maximize useful implementation progress, and preserve sufficient resources for an accurate final handover before the mandatory deadline.
